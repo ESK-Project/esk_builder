@@ -1,6 +1,6 @@
 description = "Xiaomi plato (MT6895)"
 kernel_url = "https://github.com/ESK-Project/android_kernel_xiaomi_mt6895"
-kernel_ref = "plato-hardened-malloc"
+kernel_ref = "plato-kernel-hardening"
 ak3_url = "https://github.com/ESK-Project/AnyKernel3"
 ak3_ref = "plato"
 defconfig = "gki_defconfig"

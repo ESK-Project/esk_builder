@@ -92,7 +92,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 bc bison bsdextrautils build-essential ccache curl \
-            flex git kmod libfaketime llvm patch tar xz-utils zip zstd
+            dwarves flex git kmod libelf-dev libfaketime libssl-dev llvm patch tar xz-utils zip zstd
           uv sync --locked --no-dev
 
       - name: Resolve build settings

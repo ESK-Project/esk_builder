@@ -54,7 +54,11 @@ build_kernel() {
     # Stale release directories would mix modules in the package.
     reset_dir "$INSTALLED_MODULES"
     make "${MAKE_ARGS[@]}" INSTALL_MOD_PATH="$INSTALLED_MODULES" modules_install
-    KERNEL_RELEASE="$(make -s LLVM=1 O="$KERNEL_OUT" ARCH=arm64 kernelrelease)"
+    if [[ -f "$KERNEL_OUT/include/config/kernel.release" ]]; then
+        KERNEL_RELEASE="$(< "$KERNEL_OUT/include/config/kernel.release")"
+    else
+        KERNEL_RELEASE="$(make -s LLVM=1 O="$KERNEL_OUT" ARCH=arm64 kernelrelease)"
+    fi
     export KERNEL_RELEASE
     KERNEL_VERSION="$(make -s LLVM=1 kernelversion | cut -d- -f1)"
     export KERNEL_VERSION

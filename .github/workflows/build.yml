@@ -6,7 +6,7 @@ on:
         description: Device
         type: choice
         default: xaga
-        options: [xaga, plato]
+        options: [xaga, plato, zephyr]
       preset:
         description: Variant
         type: choice

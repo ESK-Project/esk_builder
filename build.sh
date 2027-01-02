@@ -74,7 +74,7 @@ init_build() {
     BUILDER_COMMIT="$(git -C "$WORKSPACE" rev-parse HEAD)"
     export BUILDER_COMMIT
     MAKE_ARGS=(-j"$JOBS" O="$KERNEL_OUT" ARCH=arm64
-        CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LD="$WRAPPER_DIR/ld.lld")
+        CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 LD="$WRAPPER_DIR/ld.lld")
 }
 
 prepare_dirs() {

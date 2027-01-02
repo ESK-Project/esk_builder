@@ -87,9 +87,11 @@ prepare_build() {
         export LOCALVERSION="${LOCALVERSION:-}-debug"
     fi
 
-    info "Setup NoMount"
-    curl -fsSL https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
-    config --enable CONFIG_NOMOUNT
+    if is_true "${NOMOUNT:-true}"; then
+        info "Setup NoMount"
+        curl -fsSL https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
+        config --enable CONFIG_NOMOUNT
+    fi
 
     clang_lto "$CLANG_LTO"
 }

@@ -1,0 +1,11 @@
+description = "Redmi Note 17 4G (zephyr / SM6225)"
+kernel_url = "https://github.com/bachnxuan/android_kernel_xiaomi_sm6225"
+kernel_ref = "android13-5.15-lts"
+ak3_url = "https://github.com/ESK-Project/AnyKernel3"
+ak3_ref = "zephyr"
+defconfig = "gki_defconfig"
+defconfig_overlays = ["vendor/zephyr_GKI.config"]
+module_load_dir = "targets/zephyr"
+clang_url = "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android-gs-bluejay-5.10-android13-qpr3/clang-r450784e.tar.gz"
+nomount = false
+dtbs = true

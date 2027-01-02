@@ -11,7 +11,7 @@ on:
       devices:
         description: Devices for custom mode (comma-separated)
         type: string
-        default: 'xaga,plato'
+        default: 'xaga,plato,zephyr'
       variants:
         description: Variants for custom mode (comma-separated)
         type: string

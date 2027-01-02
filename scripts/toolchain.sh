@@ -14,8 +14,10 @@ setup_toolchain() {
         info "Using existing AOSP Clang toolchain"
     else
         info "Fetching AOSP Clang toolchain"
-        local clang_url
-        clang_url=$(github_release_asset_url "$CLANG_RELEASE_API" "clang-r*.tar.gz")
+        local clang_url="${CLANG_URL:-}"
+        if [[ -z $clang_url ]]; then
+            clang_url=$(github_release_asset_url "$CLANG_RELEASE_API" "clang-r*.tar.gz")
+        fi
         mkdir -p "$CLANG"
 
         if aria2c -q -c -x16 -s16 -k8M -m 5 --retry-wait=5 \

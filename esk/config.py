@@ -38,11 +38,14 @@ class BuildSettings:
     reset_sources: bool
 
     clang_api: str
+    clang_url: str = ""
     libfakestat_api: str
     ksu_setup_url: str
     ksu_ref: str
     susfs_url: str
     susfs_ref: str
+    nomount: bool = True
+    dtbs: bool = False
 
 
 def resolve_settings(
@@ -163,11 +166,14 @@ def build_environment(settings: BuildSettings) -> dict[str, str]:
         "JOBS": settings.jobs,
         "FAKE_TIME": settings.fake_time,
         "CLANG_RELEASE_API": settings.clang_api,
+        "CLANG_URL": settings.clang_url,
         "LIBFAKESTAT_RELEASE_API": settings.libfakestat_api,
         "KSU_SETUP_URL": settings.ksu_setup_url,
         "KSU_REF": settings.ksu_ref,
         "SUSFS_URL": settings.susfs_url,
         "SUSFS_REF": settings.susfs_ref,
+        "NOMOUNT": settings.nomount,
+        "BUILD_DTBS": settings.dtbs,
         "KERNEL_URL": settings.kernel_url,
         "KERNEL_REF": settings.kernel_ref,
         "AK3_URL": settings.ak3_url,

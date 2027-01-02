@@ -34,10 +34,18 @@ build_kernel() {
 
     info "Building Image and modules..."
     local started=$SECONDS
-    make "${MAKE_ARGS[@]}" Image modules
+    local targets=(Image modules)
+    if is_true "${BUILD_DTBS:-false}"; then
+        targets+=(dtbs)
+    fi
+    make "${MAKE_ARGS[@]}" "${targets[@]}"
     COMPILE_SECONDS=$((SECONDS - started))
     export COMPILE_SECONDS
     touch "$OUT_DIR/compiled"
+    if is_true "${BUILD_DTBS:-false}"; then
+        find "$KERNEL_OUT/arch/arm64/boot/dts/vendor" -type f \( -name '*.dtb' -o -name '*.dtbo' \) \
+            -exec cp -p {} "$OUT_DIR/" \; 2> /dev/null || true
+    fi
     if is_true "$CCACHE_ENABLED"; then
         ccache --show-log-stats | tee "$OUT_DIR/ccache-stats.txt"
     fi
